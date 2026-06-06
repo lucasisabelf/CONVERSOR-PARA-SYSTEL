@@ -10,6 +10,8 @@ namespace System.Threading;
 
 class Program
 {
+    // Trailing fields required by the SYSTEL itensSystel.txt fixed-width format
+    const string SystelSuffix = "000000|01|                                                                      0000000000000000000000000||0||0000000000000000000000";
 
     static void Main()
     {
@@ -94,7 +96,6 @@ class Program
                 {
                     string plu = "";
                     string linetxt = "";
-                    string conversaoCaracteres = "000000|01|                                                                      0000000000000000000000000||0||0000000000000000000000";
                     string vaz = new string(' ', 25);
                     string line = itensmgv.ReadLine();
                     if (line.Length < 60)
@@ -105,13 +106,13 @@ class Program
                     if (line.Length == 147)
                     {
                         plu = line.Substring(3, 6);
-                        linetxt = line.Substring(0, 43) + vaz + plu + "000" + line.Substring(74).Replace("\n", "") + conversaoCaracteres;
+                        linetxt = line.Substring(0, 43) + vaz + plu + "000" + line.Substring(74).Replace("\n", "") + SystelSuffix;
                         linelist.Add(linetxt);
                     }
                     else
                     {
                         plu = line.Substring(3, 6);
-                        linetxt = line.Substring(0, 43) + vaz + plu + line.Substring(74).Replace("\n", "") + conversaoCaracteres;
+                        linetxt = line.Substring(0, 43) + vaz + plu + line.Substring(74).Replace("\n", "") + SystelSuffix;
                         linelist.Add(linetxt);
                     }
                 }

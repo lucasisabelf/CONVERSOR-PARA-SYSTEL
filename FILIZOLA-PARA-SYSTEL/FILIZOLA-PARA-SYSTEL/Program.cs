@@ -10,6 +10,8 @@ namespace System.Threading;
 
 class Program
 {
+    // Trailing fields required by the SYSTEL itensSystel.txt fixed-width format
+    const string SystelSuffix = "000000|01|                                                                      0000000000000000000000000||0||0000000000000000000000";
 
     static void Main()
     {
@@ -248,7 +250,7 @@ sodio = {sodio}
                     string esp = new string(' ', (50 - desc.Length));
                     desc = desc + esp;
                 }
-                line = line + desc + cod_plu + "0000"  + cod_plu + "11000000000000000000000000000000000000000000000000000000000000000000000|01|                                                                      0000000000000000000000000||0||0000000000000000000000";
+                line = line + desc + cod_plu + "0000"  + cod_plu + "11000000000000000000000000000000000000000000000000000000000000000000000" + SystelSuffix;
                 itens.WriteLine(line);
             }
             
